@@ -435,7 +435,7 @@
   },
   "dependencies": {
     "@jupyterlab/services": "^7.5.3",
-    "glob": "^14.0.2",
+    "glob": "^14.0.6",
     "google-auth-library": "^10.9.0",
     "node-fetch": "^2.6.7",
     "semver": "^7.7.3",
