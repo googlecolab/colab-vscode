@@ -30,7 +30,9 @@ describe('ColabTerminalWebSocket', () => {
       protocols?: string | string[] | WebSocket.ClientOptions,
       options?: WebSocket.ClientOptions,
     ) {
-      super(null); // Avoid real WS connection
+      // @ts-expect-error: ws >= 6.2.7 reads options even when address is null,
+      // but @types/ws only declares the 1-arg constructor(null) overload.
+      super(null, undefined, {}); // Avoid real WS connection
       capturedUrl = address.toString();
       if (typeof protocols === 'object' && !Array.isArray(protocols)) {
         capturedOptions = protocols;
