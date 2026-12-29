@@ -398,7 +398,9 @@ describe('colabProxyWebSocket', () => {
         | ClientRequestArgs,
       options?: WebSocket.ClientOptions | ClientRequestArgs,
     ) {
-      super(null); // Avoid real WS connection
+      // @ts-expect-error: ws >= 6.2.7 reads options even when address is null,
+      // but @types/ws only declares the 1-arg constructor(null) overload.
+      super(null, undefined, {}); // Avoid real WS connection
       if (typeof protocols === 'object' && !Array.isArray(protocols)) {
         verifyColabHeadersPresent(protocols);
       } else {
